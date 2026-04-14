@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SerenitySpace - AI Mental Health Platform</title>
+    <meta name="description" content="A powerful space for anonymous chat support, analytics, journaling, and daily coping tools.">
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-leaf"></i>
+                <span>SerenitySpace</span>
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item active" data-target="home"><i class="fa-solid fa-house"></i> Home</li>
+                <li class="nav-item" data-target="chat"><i class="fa-solid fa-brain"></i> AI Therapy Chat</li>
+                <li class="nav-item" data-target="tracker"><i class="fa-solid fa-chart-pie"></i> Analytics & Mood</li>
+                <li class="nav-item" data-target="journal"><i class="fa-solid fa-book"></i> Journaling</li>
+                <li class="nav-item" data-target="tools"><i class="fa-solid fa-hand-holding-heart"></i> Coping Tools</li>
+                <li class="nav-item" data-target="sounds"><i class="fa-solid fa-headphones"></i> Soundscapes</li>
+            </ul>
+            <div class="emergency-help">
+                <button id="theme-toggle" class="btn-secondary" style="width:100%; margin-bottom:10px;"><i class="fa-solid fa-moon"></i> <span>Dark Mode</span></button>
+                <button id="sos-btn"><i class="fa-solid fa-phone"></i> Emergency Help</button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header>
+                <div class="header-greet">
+                    <h1 id="greeting">Good Morning</h1>
+                    <p>Your intelligent, safe space powered by AI.</p>
+                </div>
+                <div class="user-profile glow">
+                    <img src="https://api.dicebear.com/7.x/bottts/svg?seed=SerenityUser&backgroundColor=b6e3f4" alt="User Profile" class="avatar">
+                    <span id="streak-counter"><i class="fa-solid fa-fire text-yellow"></i> <span id="streak-text">1 Day Streak</span></span>
+                </div>
+            </header>
+
+            <!-- Sections -->
+            <div class="sections-container">
+                
+                <!-- HOME SECTION -->
+                <section id="home" class="view-section active">
+                    <div class="dashboard-grid">
+                        <!-- Daily Motivation -->
+                        <div class="card motivation-card glass">
+                            <h2><i class="fa-solid fa-sun text-yellow"></i> Daily Motivation</h2>
+                            <blockquote id="daily-quote">"Loading inspiration..."</blockquote>
+                            <button id="new-quote-btn" class="btn-primary">New Quote</button>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="card glass center-text">
+                            <h2>How are you feeling right now?</h2>
+                            <div class="quick-mood-selector">
+                                <button class="mood-btn" data-mood="Happy" title="Happy">😄</button>
+                                <button class="mood-btn" data-mood="Calm" title="Calm">😌</button>
+                                <button class="mood-btn" data-mood="Anxious" title="Anxious">😰</button>
+                                <button class="mood-btn" data-mood="Sad" title="Sad">😢</button>
+                                <button class="mood-btn" data-mood="Angry" title="Angry">😠</button>
+                            </div>
+                            <p class="small-text mt-2">Logs intelligently directly to your Analytics Model</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CHAT SECTION -->
+                <section id="chat" class="view-section hidden">
+                    <div class="card chat-card glass">
+                        <div class="chat-header">
+                            <div>
+                                <h2><i class="fa-solid fa-brain text-primary"></i> Serenity AI Bot (Contextually Aware)</h2>
+                                <p class="small-text">Understands your intent to provide targeted support.</p>
+                            </div>
+                            <span class="status-indicator online"></span>
+                        </div>
+                        <div class="chat-messages" id="chat-messages">
+                            <!-- Messages injected here -->
+                        </div>
+                        <div class="typing-indicator hidden" id="typing-indicator">Serenity AI is typing...</div>
+                        <div class="chat-input-area">
+                            <input type="text" id="chat-input" placeholder="Express your thoughts here...">
+                            <button id="send-chat" class="btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MOOD ANALYTICS SECTION -->
+                <section id="tracker" class="view-section hidden">
+                    <div class="dashboard-grid override-grid">
+                        <div class="card glass">
+                            <h2><i class="fa-solid fa-chart-line text-primary"></i> Mood Analytics Graph</h2>
+                            <p class="small-text mb-2">Visual breakdown of your emotional frequencies over time.</p>
+                            <canvas id="moodChart" height="250"></canvas>
+                        </div>
+                        <div class="card glass">
+                            <h2><i class="fa-solid fa-clock-rotate-left"></i> Real-time History</h2>
+                            <div class="mood-stats">
+                                <div class="stat-box">
+                                    <h3 id="total-logs">0</h3>
+                                    <p>Total Data Points</p>
+                                </div>
+                                <div class="stat-box">
+                                    <h3 id="recent-mood">-</h3>
+                                    <p>Latest State</p>
+                                </div>
+                            </div>
+                            <div class="mood-timeline" id="mood-timeline">
+                                <!-- Timeline items injected here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- JOURNAL SECTION -->
+                <section id="journal" class="view-section hidden">
+                    <div class="dashboard-grid override-grid">
+                        <div class="card glass">
+                            <h2><i class="fa-solid fa-pen-nib text-primary"></i> Secure Personal Journal</h2>
+                            <p class="sub-heading">Your entries are protected and encrypted entirely in your local browser storage.</p>
+                            <input type="text" id="journal-title" class="input-field" placeholder="Entry Title (Optional)">
+                            <textarea id="journal-body" class="input-field textarea" placeholder="Empty your mind onto the page..."></textarea>
+                            <div class="action-buttons-row">
+                                <button id="save-journal" class="btn-primary flex-1">Securely Save Entry</button>
+                                <button id="export-journals" class="btn-secondary flex-1" title="Download all entries to your PC"><i class="fa-solid fa-download"></i> Export Data Backup</button>
+                            </div>
+                        </div>
+                        <div class="card glass">
+                            <h2>Past Entries Archive</h2>
+                            <div id="journal-list" class="journal-entries">
+                                <!-- Entries injected here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- COPING TOOLS SECTION -->
+                <section id="tools" class="view-section hidden">
+                    <div class="dashboard-grid">
+                        <!-- Breathing Tool -->
+                        <div class="card glass breathing-card center-text">
+                            <h2><i class="fa-solid fa-wind text-primary"></i> 4-7-8 Breathing Protocol</h2>
+                            <p>Proven method to significantly lower heart rate and reduce panic.</p>
+                            <div class="breathing-circle-container">
+                                <div id="breathing-circle" class="circle"></div>
+                                <div id="breathing-text" class="b-text">Ready</div>
+                            </div>
+                            <button id="start-breathing" class="btn-primary mt-2">Initialize Exercise</button>
+                        </div>
+
+                        <!-- Grounding Technique -->
+                        <div class="card glass">
+                            <h2><i class="fa-solid fa-eye text-primary"></i> 5-4-3-2-1 Sensory Grounding</h2>
+                            <p>Anchors you to the present when experiencing dissociation or severe anxiety attacks:</p>
+                            <ul class="grounding-list mt-2">
+                                <li><span class="badge bg-5">5</span> things you can <strong>see</strong> around you</li>
+                                <li><span class="badge bg-4">4</span> things you can <strong>touch/feel</strong></li>
+                                <li><span class="badge bg-3">3</span> things you can <strong>hear</strong></li>
+                                <li><span class="badge bg-2">2</span> things you can <strong>smell</strong></li>
+                                <li><span class="badge bg-1">1</span> thing you can <strong>taste</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SOUNDSCAPES SECTION (NEW) -->
+                <section id="sounds" class="view-section hidden">
+                    <div class="dashboard-grid">
+                        <div class="card glass center-text">
+                            <div class="sound-icon-box"><i class="fa-solid fa-cloud-rain text-primary fa-3x"></i></div>
+                            <h2 class="mt-2">Healing Rainscapes</h2>
+                            <p class="small-text mb-2">Continuous white noise to lower brain frequencies.</p>
+                            <button class="btn-primary mt-2 play-audio-btn" data-sound-type="rain"><i class="fa-solid fa-play"></i> Toggle Ambient Audio</button>
+                        </div>
+                        <div class="card glass center-text">
+                            <div class="sound-icon-box"><i class="fa-solid fa-tree text-green fa-3x"></i></div>
+                            <h2 class="mt-2">Deep Forest Immersion</h2>
+                            <p class="small-text mb-2">Natural organic sounds for depression & mood boosting.</p>
+                            <button class="btn-primary mt-2 play-audio-btn" data-sound-type="forest"><i class="fa-solid fa-play"></i> Toggle Ambient Audio</button>
+                        </div>
+                        <div class="card glass center-text">
+                            <div class="sound-icon-box"><i class="fa-solid fa-water text-blue fa-3x"></i></div>
+                            <h2 class="mt-2">Ocean Rhythmic Waves</h2>
+                            <p class="small-text mb-2">Mimics deep breathing patterns for sleep induction.</p>
+                            <button class="btn-primary mt-2 play-audio-btn" data-sound-type="ocean"><i class="fa-solid fa-play"></i> Toggle Ambient Audio</button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- SOS Modal -->
+    <div id="sos-modal" class="modal hidden">
+        <div class="modal-content glass">
+            <h2><i class="fa-solid fa-triangle-exclamation text-danger pulse-danger"></i> Emergency Resources</h2>
+            <p>If you or someone else is in immediate danger, please reach out to emergency services immediately. You are not alone.</p>
+            <ul class="hotlines">
+                <li><strong>National Suicide & Crisis Lifeline:</strong> <a href="tel:988">988</a></li>
+                <li><strong>Crisis Text Line:</strong> Text HOME to 741741</li>
+                <li><strong>The Trevor Project:</strong> 1-866-488-7386</li>
+                <li><strong>Veterans Crisis Line:</strong> Dial 988, then press 1</li>
+            </ul>
+            <button id="close-modal" class="btn-secondary mt-2">Close</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
